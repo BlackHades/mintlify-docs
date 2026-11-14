@@ -209,7 +209,8 @@ Payment links use the same collection webhook flow documented in [Webhooks and C
 
 <Steps>
   <Step title="Verify the signature">
-    Validate `x-webhook-signature` with your `client-secret` before processing the event.
+    Validate `x-webhook-signature` with your webhook signing key before processing the event.
+    You can find your webhook signing key in `Settings > Security > API Key/Webhooks` in your dashboard.
   </Step>
   <Step title="Use idempotency">
     Track processed `reference` and `status` values so retries do not trigger duplicate fulfillment.

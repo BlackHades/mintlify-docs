@@ -209,7 +209,8 @@ Les liens de paiement utilisent le meme flux de webhook de collecte que celui do
 
 <Steps>
   <Step title="Verifier la signature">
-    Validez `x-webhook-signature` avec votre `client-secret` avant de traiter l'evenement.
+    Validez `x-webhook-signature` avec votre clé de signature webhook avant de traiter l'evenement.
+    Vous trouverez votre clé de signature webhook dans `Settings > Security > API Key/Webhooks` de votre tableau de bord.
   </Step>
   <Step title="Utiliser l'idempotence">
     Suivez les valeurs `reference` et `status` deja traitees afin que les retries ne declenchent pas de double execution.

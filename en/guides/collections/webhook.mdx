@@ -86,18 +86,18 @@ Sample payload:
 Every webhook includes:
 
 - Header: `x-webhook-signature`
-- Value: `sha512` HMAC digest of raw request body, signed with your `client-secret`
+- Value: `sha512` HMAC digest of raw request body, signed with your webhook signing key
 
-Use your `client-secret` from `Settings -> Security ->  API Keys and Webhooks`.
+You can find your webhook signing key in `Settings > Security > API Key/Webhooks` in your dashboard.
 
 ```javascript
 const crypto = require("crypto");
 
 app.post("/payfonte/webhook", express.json({ type: "*/*" }), (req, res) => {
-  const secret = process.env.PAYFONTE_CLIENT_SECRET;
+  const signingKey = process.env.PAYFONTE_SIGNING_KEY;
   const payload = JSON.stringify(req.body);
   const expected = crypto
-    .createHmac("sha512", secret)
+    .createHmac("sha512", signingKey)
     .update(payload)
     .digest("hex");
   const received = req.headers["x-webhook-signature"];
@@ -147,7 +147,7 @@ Payfonte uses webhook URLs in this order:
 | Issue                        | Likely Cause                       | Fix                                                          |
 | ---------------------------- | ---------------------------------- | ------------------------------------------------------------ |
 | Duplicate webhook processing | No idempotency guard               | Track processed `reference` + `status` and skip repeats      |
-| Signature mismatch           | Wrong secret or payload mutation   | Use correct `client-secret` and hash the exact received body |
+| Signature mismatch           | Wrong signing key or payload mutation   | Use the correct signing key and hash the exact received body |
 | Missed updates               | Endpoint timeout/non-200 responses | Return `200` quickly and move heavy work to async workers    |
 | Wrong environment events     | Mixed sandbox/production setup     | Use matching endpoint and credentials per environment        |
 

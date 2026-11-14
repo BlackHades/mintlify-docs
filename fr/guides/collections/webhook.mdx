@@ -88,18 +88,18 @@ Exemple de payload :
 Chaque webhook inclut :
 
 - L'en-tête `x-webhook-signature`
-- Une valeur HMAC `sha512` du corps brut de la requête, signée avec votre `client-secret`
+- Une valeur HMAC `sha512` du corps brut de la requête, signée avec votre clé de signature webhook
 
-Utilisez votre `client-secret` depuis `Settings -> Security ->  API Keys and Webhooks`.
+Vous trouverez votre clé de signature webhook dans `Settings > Security > API Key/Webhooks` de votre tableau de bord.
 
 ```javascript
 const crypto = require("crypto");
 
 app.post("/payfonte/webhook", express.json({ type: "*/*" }), (req, res) => {
-  const secret = process.env.PAYFONTE_CLIENT_SECRET;
+  const signingKey = process.env.PAYFONTE_SIGNING_KEY;
   const payload = JSON.stringify(req.body);
   const expected = crypto
-    .createHmac("sha512", secret)
+    .createHmac("sha512", signingKey)
     .update(payload)
     .digest("hex");
   const received = req.headers["x-webhook-signature"];
@@ -151,7 +151,7 @@ Payfonte utilise les URL webhook dans cet ordre :
 | Problème                            | Cause probable                               | Correctif                                                                        |
 | ----------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------- |
 | Traitement webhook en double        | Pas de garde idempotente                     | Stockez `reference` + `status` déjà traités et ignorez les répétitions           |
-| Signature invalide                  | Mauvais secret ou corps modifié              | Utilisez le bon `client-secret` et hashez le corps exact reçu                    |
+| Signature invalide                  | Clé de signature incorrecte ou corps modifié              | Utilisez la bonne clé de signature et hashez le corps exact reçu                    |
 | Mises à jour manquées               | Timeout de l'endpoint ou réponse non 200     | Répondez vite avec `200` et déplacez la logique lourde vers un worker asynchrone |
 | Événements du mauvais environnement | Configuration sandbox et production mélangée | Utilisez les bons endpoints et identifiants pour chaque environnement            |
 

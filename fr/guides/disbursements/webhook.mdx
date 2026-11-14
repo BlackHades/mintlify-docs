@@ -72,15 +72,17 @@ Exemple de payload :
 Validez l'authenticité du webhook avant tout traitement.
 
 - En-tête : `x-webhook-signature`
-- Algorithme : HMAC `sha512` du corps de requête avec votre `client-secret`
+- Algorithme : HMAC `sha512` du corps de requête avec votre clé de signature webhook
+
+Vous trouverez votre clé de signature webhook dans `Settings > Security > API Key/Webhooks` de votre tableau de bord.
 
 ```javascript
 const crypto = require("crypto");
 
 app.post("/payfonte/disbursement-webhook", express.json({ type: "*/*" }), (req, res) => {
-  const secret = process.env.PAYFONTE_CLIENT_SECRET;
+  const signingKey = process.env.PAYFONTE_SIGNING_KEY;
   const payload = JSON.stringify(req.body);
-  const expected = crypto.createHmac("sha512", secret).update(payload).digest("hex");
+  const expected = crypto.createHmac("sha512", signingKey).update(payload).digest("hex");
   const received = req.headers["x-webhook-signature"];
 
   if (expected !== received) {
@@ -114,7 +116,7 @@ app.post("/payfonte/disbursement-webhook", express.json({ type: "*/*" }), (req, 
 | Problème | Cause probable | Correctif |
 | --- | --- | --- |
 | Traitement webhook en double | Pas de gestion idempotente | Stockez les couples référence/statut déjà traités et ignorez les répétitions |
-| Signature invalide | Mauvais secret ou payload modifié | Utilisez le bon `client-secret` et hashez le corps exact |
+| Signature invalide | Clé de signature incorrecte ou payload modifié | Utilisez la bonne clé de signature et hashez le corps exact |
 | Mises à jour manquées | Timeout ou réponse non 200 | Retournez vite `200` et déplacez la logique lourde vers un worker asynchrone |
 | État de décaissement incohérent | Traitement hors ordre | Comparez toujours l'état courant avant d'appliquer une mise à jour |
 
