@@ -30,7 +30,6 @@ Orange providers may require a customer-generated code before request submission
 
 ### USSD guidance
 
-- Orange Senegal: `#144#391#`
 - Orange Mali: `#144#77#`
 - Orange Burkina Faso: `*144*4*6*amount#`
 
@@ -40,11 +39,11 @@ On sandbox, any random 6-digit code can be used for testing.
 {
   "reference": "ORDER-1003",
   "amount": 10000,
-  "provider": "orange-senegal",
+  "provider": "<provider-slug>",
   "webhook": "https://yourapp.com/webhooks/payfonte",
   "narration": "Order payment",
   "customerInput": {
-    "phoneNumber": "786175702",
+    "phoneNumber": "<phone-number>",
     "customerCode": "<6-digit-code>"
   }
 }

@@ -29,7 +29,6 @@ Les providers Orange peuvent exiger un code généré par le client avant l'envo
 
 ### Indications USSD
 
-- Orange Senegal : `#144#391#`
 - Orange Mali : `#144#77#`
 - Orange Burkina Faso : `*144*4*6*amount#`
 
@@ -39,11 +38,11 @@ En sandbox, n'importe quel code aléatoire à 6 chiffres peut être utilisé pou
 {
   "reference": "ORDER-1003",
   "amount": 10000,
-  "provider": "orange-senegal",
+  "provider": "<provider-slug>",
   "webhook": "https://yourapp.com/webhooks/payfonte",
   "narration": "Order payment",
   "customerInput": {
-    "phoneNumber": "786175702",
+    "phoneNumber": "<phone-number>",
     "customerCode": "<6-digit-code>"
   }
 }

@@ -156,7 +156,6 @@ Certains providers demandent au client de générer un code provider ou OTP avan
 ### Codes USSD fréquents
 
 - Orange Ivory Coast : `#144*82#`
-- Orange Senegal : `#144#391#`
 - Orange Burkina Faso : `*144*4*6*Amount*PIN#`
 - Orange Mali : `#144#37#`
 
@@ -166,11 +165,11 @@ Certains providers demandent au client de générer un code provider ou OTP avan
 {
   "reference": "ORDER-1002",
   "amount": 50000,
-  "provider": "orange-senegal",
+  "provider": "<provider-slug>",
   "webhook": "https://yourapp.com/webhooks/payfonte",
   "narration": "Direct charge test",
   "customerInput": {
-    "phoneNumber": "786175702",
+    "phoneNumber": "<phone-number>",
     "customerCode": "758610"
   }
 }
