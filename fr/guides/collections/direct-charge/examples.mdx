@@ -1,6 +1,6 @@
 ---
 title: "Exemples de payloads Direct Charge"
-description: "Payloads Direct Charge prêts à l'emploi pour les flux mobile money standards, Bank Transfer et Orange pre-OTP."
+description: "Payloads Direct Charge prêts à l'emploi pour les flux mobile money standards et Bank Transfer."
 icon: "code"
 ---
 
@@ -23,32 +23,6 @@ Utilisez ces modèles de payload lorsque vous appelez :
 }
 ```
 
-## Payload Orange pre-OTP
-
-Les providers Orange peuvent exiger un code généré par le client avant l'envoi de la requête.
-
-### Indications USSD
-
-- Orange Senegal : `#144#391#`
-- Orange Mali : `#144#77#`
-- Orange Burkina Faso : `*144*4*6*amount#`
-
-En sandbox, n'importe quel code aléatoire à 6 chiffres peut être utilisé pour les tests.
-
-```json
-{
-  "reference": "ORDER-1003",
-  "amount": 10000,
-  "provider": "orange-senegal",
-  "webhook": "https://yourapp.com/webhooks/payfonte",
-  "narration": "Order payment",
-  "customerInput": {
-    "phoneNumber": "786175702",
-    "customerCode": "<6-digit-code>"
-  }
-}
-```
-
 ## Référence des champs
 
 | Champ | Type | Requis | Notes |
@@ -60,7 +34,6 @@ En sandbox, n'importe quel code aléatoire à 6 chiffres peut être utilisé pou
 | `narration` | string | Non | Note de transaction lisible par humain |
 | `customerInput.phoneNumber` | string | Généralement oui | Format selon le provider et le pays |
 | `customerInput.network` | string | Spécifique au provider | Requis pour certains flux comme le bank transfer |
-| `customerInput.customerCode` | string | Spécifique au provider | Requis pour les flux Orange pre-OTP |
 
 ## Checklist de validation avant l'envoi
 
@@ -72,7 +45,7 @@ En sandbox, n'importe quel code aléatoire à 6 chiffres peut être utilisé pou
     Assurez-vous que `provider` correspond a un slug valide de [Providers pris en charge](/fr/guides/introductions/supported-providers).
   </Accordion>
   <Accordion title="Champs `customerInput` requis" icon="list-check">
-    Confirmez la présence des champs spécifiques au provider, comme `phoneNumber`, `network` ou `customerCode`, avant d'envoyer la requête.
+    Confirmez la présence des champs spécifiques au provider, comme `phoneNumber` ou `network`, avant d'envoyer la requête.
   </Accordion>
   <Accordion title="Unicite de la reference" icon="fingerprint">
     Générez des références uniques afin d'éviter les erreurs de transaction en double.
@@ -86,7 +59,7 @@ En sandbox, n'importe quel code aléatoire à 6 chiffres peut être utilisé pou
     Flux de requête et gestion des réponses et actions.
   </Card>
   <Card title="Flux de traitement" icon="bolt" href="/fr/guides/collections/direct-charge/response-types">
-    Comportements processing, redirect, bankTransfer et pre-OTP.
+    Comportements processing, redirect, bankTransfer et OTP.
   </Card>
   <Card title="Specification des montants" icon="hashtag" href="/fr/guides/introductions/amount-specification">
     Règles de conversion en sous-unités pour tous les montants.

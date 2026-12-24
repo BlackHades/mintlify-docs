@@ -1,6 +1,6 @@
 ---
 title: "Direct Charge Example Payloads"
-description: "Copy-ready direct charge payloads for standard mobile money, Bank Transfer, and Orange pre-OTP provider flows."
+description: "Copy-ready direct charge payloads for standard mobile money and Bank Transfer payments."
 icon: "code"
 ---
 
@@ -23,33 +23,6 @@ Use these payload templates when calling:
 }
 ```
 
-
-## Orange Pre-OTP Payload
-
-Orange providers may require a customer-generated code before request submission.
-
-### USSD guidance
-
-- Orange Senegal: `#144#391#`
-- Orange Mali: `#144#77#`
-- Orange Burkina Faso: `*144*4*6*amount#`
-
-On sandbox, any random 6-digit code can be used for testing.
-
-```json
-{
-  "reference": "ORDER-1003",
-  "amount": 10000,
-  "provider": "orange-senegal",
-  "webhook": "https://yourapp.com/webhooks/payfonte",
-  "narration": "Order payment",
-  "customerInput": {
-    "phoneNumber": "786175702",
-    "customerCode": "<6-digit-code>"
-  }
-}
-```
-
 ## Field Reference
 
 | Field | Type | Required | Notes |
@@ -61,7 +34,6 @@ On sandbox, any random 6-digit code can be used for testing.
 | `narration` | string | No | Human-readable transaction note |
 | `customerInput.phoneNumber` | string | Usually Yes | Format based on provider/country |
 | `customerInput.network` | string | Provider-specific | Required for some specific flows like bank transfer |
-| `customerInput.customerCode` | string | Provider-specific | Required for Orange pre-OTP flows |
 
 ## Validation Checklist Before Sending
 
@@ -73,7 +45,7 @@ On sandbox, any random 6-digit code can be used for testing.
     Ensure `provider` matches a valid slug from [Supported Providers](/en/guides/introductions/supported-providers).
   </Accordion>
   <Accordion title="Required customerInput fields" icon="list-check">
-    Confirm provider-specific fields exist (`phoneNumber`, `network`, `customerCode`) before sending request.
+    Include the fields your provider requires, such as `phoneNumber` or `network`.
   </Accordion>
   <Accordion title="Reference uniqueness" icon="fingerprint">
     Generate unique references to prevent duplicate transaction errors.
@@ -87,7 +59,7 @@ On sandbox, any random 6-digit code can be used for testing.
     Request flow and response/action handling.
   </Card>
   <Card title="Processing Flows" icon="bolt" href="/en/guides/collections/direct-charge/response-types">
-    Processing, redirect, bankTransfer, and pre-OTP behavior.
+    Processing, redirect, bankTransfer, and OTP behavior.
   </Card>
   <Card title="Amount Specification" icon="hashtag" href="/en/guides/introductions/amount-specification">
     Minor-unit conversion rules for all amounts.
